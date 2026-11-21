@@ -1,3 +1,3 @@
-module github.com/go-gl/glfw/v3.4/glfw
+module github.com/cogentcore/glfw4/v3.4/glfw
 
 go 1.19

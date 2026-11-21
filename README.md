@@ -1,3 +1,9 @@
+# Cogent Core fork of go-gl/glfw (v3.4 only)
+
+This is the `cogentcore` branch of [cogentcore/glfw4](https://github.com/cogentcore/glfw4), a fork of [go-gl/glfw](https://github.com/go-gl/glfw) that [Cogent Core](https://cogentcore.org) uses for its desktop driver, with fixes that are not yet in a release upstream. Only the v3.4 package is renamed, to `github.com/cogentcore/glfw4/v3.4/glfw`, so that it can be required directly in `go.mod`, without a `replace`. The branch is upstream master with the fixes on top, and is rebased on upstream when it changes. Fixes in this branch:
+
+* Cocoa: update the display ID of re-matched monitors ([go-gl/glfw#430](https://github.com/go-gl/glfw/pull/430), [glfw/glfw#2933](https://github.com/glfw/glfw/pull/2933)), which fixes "Cocoa: Failed to query display mode" errors after switching displays on macOS.
+
 [![Tests](https://github.com/go-gl/glfw/actions/workflows/tests.yml/badge.svg)](https://github.com/go-gl/glfw/actions/workflows/tests.yml)
 [![Static Analysis](https://github.com/go-gl/glfw/actions/workflows/analysis.yml/badge.svg)](https://github.com/go-gl/glfw/actions/workflows/analysis.yml)
 [![GoDoc](https://godoc.org/github.com/go-gl/glfw/v3.4/glfw?status.svg)](https://godoc.org/github.com/go-gl/glfw/v3.4/glfw)
