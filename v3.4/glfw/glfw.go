@@ -13,7 +13,10 @@ package glfw
 //	glfwInitAllocator(&allocator);
 //}
 import "C"
-import "unsafe"
+import (
+	"errors"
+	"unsafe"
+)
 
 // Version constants.
 const (
@@ -42,8 +45,16 @@ const (
 //
 // This function may only be called from the main thread.
 func Init() error {
-	C.glfwInit()
-	return acceptError(APIUnavailable, PlatformUnavailable)
+	if C.glfwInit() == C.GLFW_TRUE {
+		return acceptError(APIUnavailable, PlatformUnavailable)
+	}
+	// Initialization failed: return the error GLFW reported, whatever its
+	// code, such as a PlatformError when it cannot connect to a display,
+	// instead of only logging it, since GLFW is not usable after this.
+	if err := fetchError(); err != nil {
+		return err
+	}
+	return errors.New("glfw: initialization failed")
 }
 
 // Terminate destroys all remaining windows, frees any allocated resources and
