@@ -641,6 +641,7 @@ void _glfwMaximizeWindowWayland(_GLFWwindow* window);
 void _glfwStartWindowMoveWayland(_GLFWwindow* window);
 void _glfwStartWindowResizeWayland(_GLFWwindow* window, int xdir, int ydir);
 void _glfwSetWindowShadowWayland(_GLFWwindow* window, GLFWbool enabled);
+void _glfwActivateWindowWayland(_GLFWwindow* window, const char* token);
 void _glfwShowWindowWayland(_GLFWwindow* window);
 void _glfwHideWindowWayland(_GLFWwindow* window);
 void _glfwRequestWindowAttentionWayland(_GLFWwindow* window);
