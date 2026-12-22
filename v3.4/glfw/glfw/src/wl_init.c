@@ -484,6 +484,7 @@ GLFWbool _glfwConnectWayland(int platformID, _GLFWplatform* platform)
         .maximizeWindow = _glfwMaximizeWindowWayland,
         .startWindowMove = _glfwStartWindowMoveWayland,
         .startWindowResize = _glfwStartWindowResizeWayland,
+        .setWindowShadow = _glfwSetWindowShadowWayland,
         .showWindow = _glfwShowWindowWayland,
         .hideWindow = _glfwHideWindowWayland,
         .requestWindowAttention = _glfwRequestWindowAttentionWayland,
