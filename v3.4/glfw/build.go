@@ -53,11 +53,12 @@ package glfw
 // BSD Build Tags
 // ----------------
 // GLFW Options:
-#cgo freebsd,!wayland netbsd,!wayland openbsd pkg-config: x11 xau xcb xdmcp
-#cgo freebsd,wayland netbsd,wayland pkg-config: wayland-client wayland-cursor wayland-egl epoll-shim
+// Default (no tags): both X11 and Wayland, as on Linux, except on OpenBSD (X11 only)
+#cgo freebsd,!x11,!wayland netbsd,!x11,!wayland freebsd,x11 netbsd,x11 openbsd pkg-config: x11 xau xcb xdmcp
+#cgo freebsd,!x11,!wayland netbsd,!x11,!wayland freebsd,wayland netbsd,wayland pkg-config: wayland-client wayland-cursor wayland-egl xkbcommon epoll-shim
 #cgo freebsd netbsd openbsd CFLAGS: -D_GLFW_HAS_DLOPEN
-#cgo freebsd,!wayland netbsd,!wayland openbsd CFLAGS: -D_GLFW_X11 -D_GLFW_HAS_GLXGETPROCADDRESSARB
-#cgo freebsd,wayland netbsd,wayland CFLAGS: -D_GLFW_WAYLAND
+#cgo freebsd,!x11,!wayland netbsd,!x11,!wayland freebsd,x11 netbsd,x11 openbsd CFLAGS: -D_GLFW_X11 -D_GLFW_HAS_GLXGETPROCADDRESSARB
+#cgo freebsd,!x11,!wayland netbsd,!x11,!wayland freebsd,wayland netbsd,wayland CFLAGS: -D_GLFW_WAYLAND
 
 // Linker Options:
 #cgo freebsd netbsd openbsd LDFLAGS: -lm

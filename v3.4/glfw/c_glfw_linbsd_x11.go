@@ -1,5 +1,4 @@
-//go:build (linux && !x11 && !wayland) || (linux && x11)
-// +build linux,!x11,!wayland linux,x11
+//go:build openbsd || ((linux || freebsd || netbsd) && ((!x11 && !wayland) || x11))
 
 package glfw
 
